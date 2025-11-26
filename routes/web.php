@@ -21,7 +21,3 @@ Route::get('/register', function () {
 Route::get('/onboarding', function () {
     return view('pages.onboarding');
 });
-
-// Route::get('/dashboard/archive', function () {
-//     return view('pages.archive');
-// });

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('preferences', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->string('currency', 5)->default('USD');
+            $table->string('currency', 3)->default('USD');
             $table->decimal('limit', 10, 2)->default(0);
             $table->timestamps();
         });

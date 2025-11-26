@@ -4,6 +4,12 @@
     "class",
 ])
 
-<select id="{{ $id }}" x-model="{{ $model }}" class="{{ $class }}" required>
+<select
+    id="{{ $id }}"
+    x-model="{{ $model }}"
+    class="{{ $class }}"
+    name="{{ $model }}"
+    required
+>
     {{ $slot }}
 </select>
