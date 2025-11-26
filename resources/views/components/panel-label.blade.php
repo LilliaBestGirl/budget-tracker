@@ -1,0 +1,1 @@
+<p class="text-xl font-bold text-center mb-2">{{ $slot }}</p>
