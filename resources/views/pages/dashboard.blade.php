@@ -77,8 +77,8 @@
                                     <option value="Groceries">Groceries</option>
                                     <option value="Leisure">Leisure</option>
                                     <option value="Furniture">Furniture</option>
-                                    <option value="Appliances">
-                                        Appliances
+                                    <option value="Transportation">
+                                        Transportation
                                     </option>
                                 </x-forms.select-field>
 
@@ -116,7 +116,7 @@
             <x-panel
                 class="order-2 rounded-xl bg-gray-800 p-5 shadow xl:order-3"
             >
-                <div class="flex flex-col justify-between">
+                <div class="flex h-full flex-col justify-between">
                     <div class="flex items-center justify-between">
                         <p
                             class="text-2xl font-bold text-gray-900 dark:text-white"
@@ -225,57 +225,28 @@
                 <div class="mt-4" id="pie-chart"></div>
             </x-panel>
             <x-panel
-                class="order-5 md:col-span-2 xl:order-2 xl:col-span-1 xl:row-span-3"
+                class="order-5 flex flex-col md:col-span-2 xl:order-2 xl:col-span-1 xl:row-span-3"
             >
                 <x-panel-label class="text-2xl font-bold">
                     Latest Transactions
                 </x-panel-label>
+
                 <div class="mt-8 space-y-4">
-                    <x-entry-card
-                        :name="'Groceries'"
-                        :amount="1000"
-                        :type="'Expense'"
-                        :category="'Groceries'"
-                        :date="'2023-05-30'"
-                        :note="'Groceries for the week'"
-                        :id="5"
-                    />
-                    <x-entry-card
-                        :name="'Groceries'"
-                        :amount="300"
-                        :type="'Income'"
-                        :category="null"
-                        :date="'2023-05-22'"
-                        :note="'Won a bet'"
-                        :id="4"
-                    />
-                    <x-entry-card
-                        :name="'Groceries'"
-                        :amount="1000"
-                        :type="'Expense'"
-                        :category="'Groceries'"
-                        :date="'2023-05-20'"
-                        :note="'Groceries for the week'"
-                        :id="3"
-                    />
-                    <x-entry-card
-                        :name="'Salary'"
-                        :amount="10000"
-                        :type="'Income'"
-                        :category="null"
-                        :date="'2023-05-18'"
-                        :note="'Salary baby!'"
-                        :id="2"
-                    />
-                    <x-entry-card
-                        :name="'Electricity'"
-                        :amount="5000"
-                        :type="'Expense'"
-                        :category="'Bills'"
-                        :date="'2023-05-15'"
-                        :note="null"
-                        :id="1"
-                    />
+                    @foreach ($transactions as $transaction)
+                        <x-entry-card
+                            :name="$transaction->name"
+                            :amount="$transaction->amount"
+                            :type="$transaction->transaction_type"
+                            :category="$transaction->category"
+                            :date="$transaction->date"
+                            :note="$transaction->note"
+                            :id="$transaction->id"
+                        />
+                    @endforeach
+                </div>
+
+                <div class="mt-auto">
+                    {{ $transactions->links() }}
                 </div>
             </x-panel>
             <x-panel class="order-4 md:col-span-2 xl:order-5 xl:col-span-2">

@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('transaction_type', 10);
             $table->string('category', 25)->nullable();
             $table->string('note', 150)->nullable();
+            
             $table->decimal('original_amount', 10, 2)->nullable();
             $table->string('original_currency', 3)->default('USD');
             $table->decimal('exchange_rate', 15, 6)->default(1.0);

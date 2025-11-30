@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Transaction;
+use App\Http\Resources\TransactionResource;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -13,10 +15,12 @@ class TransactionController extends Controller
      */
     public function index()
     {
-        $user = Auth::user();
-        $transactions = $user->transactions()
-                             ->latest()
-                             ->paginate(5);
+        // $user = Auth::user();
+        // $transactions = $user->transactions()
+        //                      ->latest()
+        //                      ->paginate(5);
+
+        $transactions = Transaction::latest()->paginate(6);
 
         return view('pages.dashboard', ['transactions' => $transactions]);
     }
@@ -67,5 +71,10 @@ class TransactionController extends Controller
     public function destroy(Transaction $transaction)
     {
         //
+    }
+
+    public function monthlyTransactions(Request $request)
+    {
+        
     }
 }

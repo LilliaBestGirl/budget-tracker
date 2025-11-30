@@ -9,7 +9,6 @@ const month = date.getMonth();
 
 const daysInMonth = new Date(year, month, 0).getDate();
 const categories = Array.from({ length: daysInMonth }, (_, i) => i + 1);
-console.log(categories);
 
 document.addEventListener("alpine:init", () => {
     Alpine.store("theme", {

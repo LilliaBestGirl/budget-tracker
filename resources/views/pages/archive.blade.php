@@ -143,7 +143,7 @@
                         <li
                             class="flex items-center justify-between text-gray-700 dark:text-gray-300"
                         >
-                            <span class="font-medium">Appliances</span>
+                            <span class="font-medium">Transportation</span>
                             <span
                                 class="text-base font-bold text-red-600 dark:text-red-400"
                             >
