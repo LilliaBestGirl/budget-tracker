@@ -20,7 +20,7 @@ class TransactionController extends Controller
         //                      ->latest()
         //                      ->paginate(5);
 
-        $transactions = Transaction::latest()->paginate(6);
+        $transactions = Transaction::latest()->paginate(5);
 
         return view('pages.dashboard', ['transactions' => $transactions]);
     }
@@ -75,6 +75,60 @@ class TransactionController extends Controller
 
     public function monthlyTransactions(Request $request)
     {
-        
+        $userId = 1;
+        $startOfMonth = Carbon::now()->startOfMonth();
+        $endOfMonth = Carbon::now()->endOfMonth();
+        $daysInMonth = Carbon::now()->daysInMonth();
+
+        $transactions = Transaction::where('user_id', $userId)
+            ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
+            ->get();
+
+        $data = $transactions
+            ->groupBy('transaction_type')
+            ->map(function ($transactionsType, $type) {
+
+                $dailyTotals = $transactionsType
+                    ->groupBy(function ($transaction) {
+                        return Carbon::parse($transaction->created_at)->format('Y-m-d');
+                    })
+                    ->map(fn($transactions, $date) => [
+                        'date' => $date,
+                        'amount' => $transactions->sum('amount'),
+                        'type' => $type,
+                    ]);
+
+                return $dailyTotals->values();
+            })
+            ->flatten(1);
+
+        $incomeData = $data
+            ->where('type', 'Income')
+            ->map(fn($item) => [$item['date'], $item['amount']])
+            ->values()
+            ->all();
+
+        $expenseData = $data
+            ->where('type', 'Expense')    
+            ->map(fn($item) => [$item['date'], $item['amount']])
+            ->values()
+            ->all();
+
+        $series = [
+            [
+                'name' => 'Income',
+                'data' => $incomeData,
+            ],
+            [
+                'name' => 'Expense',
+                'data' => $expenseData,
+            ],
+        ];
+
+        return response()->json([
+            'series' => $series,
+            'startOfMonth' => $startOfMonth,
+            'endOfMonth' => $endOfMonth,
+        ]);
     }
 }

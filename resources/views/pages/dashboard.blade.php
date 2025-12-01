@@ -251,7 +251,7 @@
             </x-panel>
             <x-panel class="order-4 md:col-span-2 xl:order-5 xl:col-span-2">
                 <x-panel-label>Monthly Expense History</x-panel-label>
-                <div class="text-black" id="line-chart"></div>
+                <div class="text-black" id="area-chart"></div>
             </x-panel>
         </div>
     </section>

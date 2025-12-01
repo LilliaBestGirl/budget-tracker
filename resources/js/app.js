@@ -1,6 +1,6 @@
 import "./bootstrap";
-import { renderLineChart } from "./lineChart";
 import { renderPieChart } from "./pieChart";
+import { renderAreaChart } from "./areaChart";
 import ApexCharts from "apexcharts";
 
 const date = new Date();
@@ -19,7 +19,7 @@ document.addEventListener("alpine:init", () => {
         const isDark = Alpine.store("theme").darkMode;
         const textColor = isDark ? "#f9fafb" : "#1f2937";
 
-        ApexCharts.exec("line-chart", "updateOptions", {
+        ApexCharts.exec("area-chart", "updateOptions", {
             xaxis: {
                 categories: categories,
                 labels: { style: { colors: textColor } },
@@ -38,5 +38,5 @@ document.addEventListener("alpine:init", () => {
     });
 });
 
-renderLineChart(categories);
+renderAreaChart();
 renderPieChart();
