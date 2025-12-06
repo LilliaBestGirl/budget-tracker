@@ -1,5 +1,5 @@
 <button
-    @click="$store.theme.darkMode = !$store.theme.darkMode"
+    @click="toggleTheme()"
     class="cursor-pointer transition-colors duration-300"
 >
     <svg

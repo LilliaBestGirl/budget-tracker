@@ -11,7 +11,5 @@ export async function getTransactions() {
         throw new Error("Failed to fetch transactions");
     }
 
-    console.log(response.data);
-
     return response.data;
 }

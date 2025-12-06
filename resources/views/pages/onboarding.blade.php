@@ -22,8 +22,6 @@
                 :action="'/onboarding'"
                 class="flex flex-col gap-4"
             >
-                @csrf
-
                 <label for="currency" class="text-bold -mb-2 text-sm">
                     Select your currency
                 </label>

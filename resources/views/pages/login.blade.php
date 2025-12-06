@@ -22,8 +22,6 @@
                 :action="'/login'"
                 class="flex flex-col gap-4"
             >
-                @csrf
-
                 <x-forms.input-field
                     type="email"
                     name="email"

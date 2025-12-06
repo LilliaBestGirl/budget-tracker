@@ -16,7 +16,6 @@
                     method="'POST'"
                     :class="'flex flex-col flex-wrap justify-between'"
                 >
-                    @csrf
                     <div class="flex flex-col md:flex-row md:gap-8">
                         <div class="flex gap-2">
                             <x-forms.input-field

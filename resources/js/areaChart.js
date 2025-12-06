@@ -1,23 +1,26 @@
 import ApexCharts from "apexcharts";
+import { getTransactions } from "./api";
 
-export function renderAreaChart() {
+const transactions = await getTransactions();
+
+export async function renderAreaChart() {
+    let transactions;
+    try {
+        transactions = await getTransactions();
+    } catch (error) {
+        console.error("Error loading chart data:", error);
+        return;
+    }
+
     var options = {
         series: [
             {
-                name: "Income",
-                data: [
-                    ["2025-12-1", 100],
-                    ["2025-12-2", 210],
-                    ["2025-12-3", 150],
-                ],
+                name: transactions.series[0].name,
+                data: transactions.series[0].data,
             },
             {
-                name: "Expense",
-                data: [
-                    ["2025-12-1", 50],
-                    ["2025-12-2", 120],
-                    ["2025-12-3", 230],
-                ],
+                name: transactions.series[1].name,
+                data: transactions.series[1].data,
             },
         ],
         chart: {
