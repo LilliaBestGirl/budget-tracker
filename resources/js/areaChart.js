@@ -1,12 +1,10 @@
 import ApexCharts from "apexcharts";
-import { getTransactions } from "./api";
-
-const transactions = await getTransactions();
+import { getTransactionHistory } from "./api";
 
 export async function renderAreaChart() {
     let transactions;
     try {
-        transactions = await getTransactions();
+        transactions = await getTransactionHistory();
     } catch (error) {
         console.error("Error loading chart data:", error);
         return;

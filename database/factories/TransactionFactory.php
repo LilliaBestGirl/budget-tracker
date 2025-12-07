@@ -17,6 +17,7 @@ class TransactionFactory extends Factory
     public function definition(): array
     {
         $categories = ['Bills', 'Groceries', 'Leisure', 'Furniture', 'Transportation'];
+        $date = fake()->dateTimeBetween('2025-12-01', '2025-12-30');
 
         return [
             'name' => fake()->word(),
@@ -24,6 +25,8 @@ class TransactionFactory extends Factory
             'category' => fake()->randomElement($categories),
             'transaction_type' => fake()->randomElement(['Income', 'Expense']),
             'note' => fake()->sentence(),
+            'created_at' => $date,
+            'updated_at' => $date
         ];
     }
 }

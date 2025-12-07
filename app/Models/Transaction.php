@@ -19,13 +19,6 @@ class Transaction extends Model
         'note',
     ];
 
-    protected function amount(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => number_format($value, 2),
-        );
-    }
-
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

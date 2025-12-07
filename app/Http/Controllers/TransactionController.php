@@ -7,6 +7,7 @@ use App\Http\Resources\TransactionResource;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class TransactionController extends Controller
 {
@@ -130,5 +131,26 @@ class TransactionController extends Controller
             'startOfMonth' => $startOfMonth,
             'endOfMonth' => $endOfMonth,
         ]);
+    }
+
+    public function monthlyExpenseBreakdown(Request $request)
+    {
+        $userId = 1;
+        $startOfMonth = Carbon::now()->startOfMonth();
+        $endOfMonth = Carbon::now()->endOfMonth();
+
+        $transactions = Transaction::select('category', DB::raw('SUM(amount) as total_amount'))
+            ->where('user_id', $userId)
+            ->where('transaction_type', 'Expense')
+            ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
+            ->groupBy('category')
+            ->get();
+
+        $chartData = [
+            'series' => $transactions->pluck('total_amount')->all(),
+            'categories' => $transactions->pluck('category')->all(),
+        ];
+
+        return response()->json($chartData);
     }
 }

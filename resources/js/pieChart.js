@@ -1,13 +1,22 @@
 import ApexCharts from "apexcharts";
+import { getExpenseBreakdown } from "./api";
 
-export function renderPieChart(selector = "#pie-chart") {
+export async function renderPieChart(selector = "#pie-chart") {
+    let expenses;
+    try {
+        expenses = await getExpenseBreakdown();
+    } catch (error) {
+        console.error("Error loading chart data:", error);
+        return;
+    }
+
     const options = {
-        series: [44, 55, 13, 43, 22],
+        series: expenses.series,
         chart: {
             type: "pie",
             id: "pie-chart",
         },
-        labels: ["Bills", "Groceries", "Leisure", "Furniture", "Appliances"],
+        labels: expenses.categories,
 
         legend: {
             position: "bottom",
