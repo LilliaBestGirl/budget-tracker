@@ -17,7 +17,7 @@ class TransactionFactory extends Factory
     public function definition(): array
     {
         $categories = ['Bills', 'Groceries', 'Leisure', 'Furniture', 'Transportation'];
-        $date = fake()->dateTimeBetween('2025-12-01', '2025-12-30');
+        $date = fake()->dateTimeBetween('2025-11-01', '2025-11-30');
 
         return [
             'name' => fake()->word(),

@@ -3,11 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Transaction;
-use App\Http\Resources\TransactionResource;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
 class TransactionController extends Controller
 {
@@ -21,7 +17,9 @@ class TransactionController extends Controller
         //                      ->latest()
         //                      ->paginate(5);
 
-        $transactions = Transaction::latest()->paginate(5);
+        $transactions = Transaction::whereMonth('created_at', now()->month)
+            ->latest()
+            ->paginate(5);
 
         return view('pages.dashboard', ['transactions' => $transactions]);
     }
@@ -72,85 +70,5 @@ class TransactionController extends Controller
     public function destroy(Transaction $transaction)
     {
         //
-    }
-
-    public function monthlyTransactions(Request $request)
-    {
-        $userId = 1;
-        $startOfMonth = Carbon::now()->startOfMonth();
-        $endOfMonth = Carbon::now()->endOfMonth();
-        $daysInMonth = Carbon::now()->daysInMonth();
-
-        $transactions = Transaction::where('user_id', $userId)
-            ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
-            ->get();
-
-        $data = $transactions
-            ->groupBy('transaction_type')
-            ->map(function ($transactionsType, $type) {
-
-                $dailyTotals = $transactionsType
-                    ->groupBy(function ($transaction) {
-                        return Carbon::parse($transaction->created_at)->format('Y-m-d');
-                    })
-                    ->map(fn($transactions, $date) => [
-                        'date' => $date,
-                        'amount' => $transactions->sum('amount'),
-                        'type' => $type,
-                    ]);
-
-                return $dailyTotals->values();
-            })
-            ->flatten(1);
-
-        $incomeData = $data
-            ->where('type', 'Income')
-            ->map(fn($item) => [$item['date'], $item['amount']])
-            ->values()
-            ->all();
-
-        $expenseData = $data
-            ->where('type', 'Expense')    
-            ->map(fn($item) => [$item['date'], $item['amount']])
-            ->values()
-            ->all();
-
-        $series = [
-            [
-                'name' => 'Income',
-                'data' => $incomeData,
-            ],
-            [
-                'name' => 'Expense',
-                'data' => $expenseData,
-            ],
-        ];
-
-        return response()->json([
-            'series' => $series,
-            'startOfMonth' => $startOfMonth,
-            'endOfMonth' => $endOfMonth,
-        ]);
-    }
-
-    public function monthlyExpenseBreakdown(Request $request)
-    {
-        $userId = 1;
-        $startOfMonth = Carbon::now()->startOfMonth();
-        $endOfMonth = Carbon::now()->endOfMonth();
-
-        $transactions = Transaction::select('category', DB::raw('SUM(amount) as total_amount'))
-            ->where('user_id', $userId)
-            ->where('transaction_type', 'Expense')
-            ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
-            ->groupBy('category')
-            ->get();
-
-        $chartData = [
-            'series' => $transactions->pluck('total_amount')->all(),
-            'categories' => $transactions->pluck('category')->all(),
-        ];
-
-        return response()->json($chartData);
     }
 }

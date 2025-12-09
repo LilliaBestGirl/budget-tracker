@@ -174,15 +174,17 @@
             <x-panel class="order-4 sm:order-2 md:row-span-2">
                 <x-panel-label>Transactions</x-panel-label>
                 <div class="mt-8 space-y-4">
-                    <x-entry-card-archive
-                        :name="'Groceries'"
-                        :amount="1000"
-                        :type="'Expense'"
-                        :category="'Groceries'"
-                        :date="'2023-05-20'"
-                        :note="'Groceries for the week'"
-                        :id="3"
-                    />
+                    @foreach ($transactions as $transaction)
+                        <x-entry-card-archive
+                            :name="$transaction->name"
+                            :amount="$transaction->amount"
+                            :type="$transaction->transaction_type"
+                            :category="$transaction->category"
+                            :date="$transaction->date"
+                            :note="$transaction->note"
+                            :id="$transaction->id"
+                        />
+                    @endforeach
                 </div>
             </x-panel>
 
