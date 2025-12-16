@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArchiveApiController;
+use App\Http\Controllers\ArchiveController;
 use App\Http\Controllers\TransactionApiController;
 use Illuminate\Support\Facades\Route;
 

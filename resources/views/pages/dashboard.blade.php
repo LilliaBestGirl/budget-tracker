@@ -3,8 +3,11 @@
     <x-slot:title>Dashboard</x-slot>
     <!-- prettier-ignore-end -->
 
-    <section class="flex flex-col text-gray-800 dark:text-white">
-        <x-navbar />
+    <section
+        class="flex flex-col text-gray-800 dark:text-white"
+        x-data="getPresentData()"
+    >
+        <x-navbar :month="$previousMonth" :year="$previousYear" />
 
         <div
             class="grid h-full grid-cols-1 gap-4 bg-blue-400 p-4 transition-colors duration-300 md:grid-cols-2 xl:grid-cols-3 dark:bg-black"
@@ -115,7 +118,7 @@
             <x-panel
                 class="order-2 rounded-xl bg-gray-800 p-5 shadow xl:order-3"
             >
-                <div class="flex h-full flex-col justify-between">
+                <div class="flex h-full flex-col justify-around">
                     <div class="flex items-center justify-between">
                         <p
                             class="text-2xl font-bold text-gray-900 dark:text-white"
@@ -133,38 +136,38 @@
                                 <p
                                     class="text-sm text-green-700 dark:text-green-300"
                                 >
-                                    Income
+                                    Total income this month
                                 </p>
                                 <p
                                     class="truncate text-lg font-semibold text-green-800 dark:text-green-100"
                                 >
-                                    $10,000
+                                    {{ '$' . number_format($incomeTotal, 2) }}
                                 </p>
                             </div>
                             <div class="flex items-center justify-between">
                                 <p
                                     class="text-sm text-red-700 dark:text-red-300"
                                 >
-                                    Expenses
+                                    Total expense this month
                                 </p>
                                 <p
                                     class="truncate text-lg font-semibold text-red-800 dark:text-red-100"
                                 >
-                                    $1,200
+                                    {{ '$' . number_format($expenseTotal, 2) }}
                                 </p>
                             </div>
                             <div
                                 class="mt-2 flex items-center justify-between border-t border-gray-300/30 pt-3 dark:border-gray-600/30"
                             >
                                 <p
-                                    class="text-sm text-blue-700 dark:text-blue-300"
+                                    class="{{ $netFlow >= 0 ? 'text-green-600' : 'text-red-600' }} text-sm"
                                 >
-                                    Net Balance
+                                    Monthly Net Flow
                                 </p>
                                 <p
                                     class="truncate text-lg font-semibold text-blue-800 dark:text-blue-100"
                                 >
-                                    $8,800
+                                    {{ '$' . number_format($netFlow, 2) }}
                                 </p>
                             </div>
                         </div>
@@ -221,7 +224,7 @@
             </x-panel>
             <x-panel class="order-3 xl:order-4">
                 <x-panel-label>Expense Breakdown</x-panel-label>
-                <div class="mt-4" id="pie-chart"></div>
+                <div class="mt-4" id="present-pie-chart"></div>
             </x-panel>
             <x-panel
                 class="order-5 flex flex-col md:col-span-2 xl:order-2 xl:col-span-1 xl:row-span-3"
@@ -237,7 +240,7 @@
                             :amount="$transaction->amount"
                             :type="$transaction->transaction_type"
                             :category="$transaction->category"
-                            :date="$transaction->date"
+                            :date="$transaction->created_at->toDateString()"
                             :note="$transaction->note"
                             :id="$transaction->id"
                         />
@@ -250,7 +253,7 @@
             </x-panel>
             <x-panel class="order-4 md:col-span-2 xl:order-5 xl:col-span-2">
                 <x-panel-label>Monthly Expense History</x-panel-label>
-                <div class="text-black" id="area-chart"></div>
+                <div class="text-black" id="present-area-chart"></div>
             </x-panel>
         </div>
     </section>

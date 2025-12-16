@@ -1,24 +1,16 @@
 import ApexCharts from "apexcharts";
 import { getTransactionHistory } from "./api";
 
-export async function renderAreaChart() {
-    let transactions;
-    try {
-        transactions = await getTransactionHistory();
-    } catch (error) {
-        console.error("Error loading chart data:", error);
-        return;
-    }
-
+export function renderAreaChart(history, selector) {
     var options = {
         series: [
             {
-                name: transactions.series[0].name,
-                data: transactions.series[0].data,
+                name: history.series[0].name,
+                data: history.series[0].data,
             },
             {
-                name: transactions.series[1].name,
-                data: transactions.series[1].data,
+                name: history.series[1].name,
+                data: history.series[1].data,
             },
         ],
         chart: {
@@ -63,8 +55,8 @@ export async function renderAreaChart() {
         xaxis: {
             type: "datetime",
             tickAmount: 8,
-            min: new Date("12/01/2025").getTime() + 100,
-            max: new Date("12/31/2025").getTime(),
+            min: history.startOfMonth,
+            max: history.endOfMonth,
             labels: {
                 rotate: -15,
                 rotateAlways: true,
@@ -76,6 +68,6 @@ export async function renderAreaChart() {
         },
     };
 
-    var chart = new ApexCharts(document.querySelector("#area-chart"), options);
+    var chart = new ApexCharts(document.querySelector(selector), options);
     chart.render();
 }

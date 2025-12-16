@@ -5,32 +5,21 @@ namespace App\Services;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use App\Models\Transaction;
+use App\Models\User;
 
 class TransactionService
 {
-    public function getTransactions($year, $month, $user)
-    {
-        // $user = Auth::user();
-
-        // return $user->transactions()
-        //             ->whereMonth('created_at', $month)
-        //             ->whereYear('created_at', $year)
-        //             ->get();
-
-        return Transaction::whereYear('created_at', $year)
-            ->whereMonth('created_at', $month)
-            ->latest()
-            ->get();
-    }
-
-    public function getHistory($year, $month, $user)
+    public function getHistory($year, $month, $userId)
     {   
+        $user = User::find($userId);
+
         $startOfMonth = Carbon::create($year, $month, 1)->startOfDay();
         $endOfMonth = $startOfMonth->copy()->endOfMonth()->endOfDay();
 
-        $transactions = Transaction::where('user_id', $user)
-            ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
-            ->get();
+        $transactions = $user->transactions()
+                             ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
+                             ->oldest()
+                             ->get();
 
         $data = $transactions
             ->groupBy('transaction_type')
@@ -52,13 +41,13 @@ class TransactionService
 
         $incomeData = $data
             ->where('type', 'Income')
-            ->map(fn($item) => [$item['date'], $item['amount']])
+            ->map(fn($item) => [$item['date'], round($item['amount'], 2)])
             ->values()
             ->all();
 
         $expenseData = $data
             ->where('type', 'Expense')    
-            ->map(fn($item) => [$item['date'], $item['amount']])
+            ->map(fn($item) => [$item['date'], round($item['amount'], 2)])
             ->values()
             ->all();
 
@@ -80,17 +69,19 @@ class TransactionService
         ]);
     }
 
-    public function getBreakdown($year, $month, $user)
+    public function getBreakdown($year, $month, $userId)
     {
+        $user = User::find($userId);
+
         $startOfMonth = Carbon::create($year, $month, 1)->startOfDay();
         $endOfMonth = $startOfMonth->copy()->endOfMonth()->endOfDay();
 
-        $transactions = Transaction::select('category', DB::raw('SUM(amount) as total_amount'))
-            ->where('user_id', $user)
-            ->where('transaction_type', 'Expense')
-            ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
-            ->groupBy('category')
-            ->get();
+        $transactions = $user->transactions()
+                             ->select('category', DB::raw('SUM(amount) as total_amount'))
+                             ->where('transaction_type', 'Expense')
+                             ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
+                             ->groupBy('category')
+                             ->get();
 
         $chartData = [
             'series' => $transactions->pluck('total_amount')->all(),
@@ -98,5 +89,17 @@ class TransactionService
         ];
 
         return response()->json($chartData);
+    }
+
+    public function getExpenseTotals($year, $month, $userId) {
+        $user = User::find($userId);
+
+        return $user->transactions()
+                     ->select('category', DB::raw('SUM(amount) as total_amount'))
+                     ->where('transaction_type', 'Expense')
+                     ->whereMonth('created_at', $month)
+                     ->whereYear('created_at', $year)
+                     ->groupBy('category')
+                     ->get();
     }
 }

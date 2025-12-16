@@ -1,14 +1,12 @@
 <?php
 
+use App\Http\Controllers\ArchiveController;
 use App\Http\Controllers\TransactionController;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [TransactionController::class, 'index']);
 
-Route::get('/archive', function() {
-    return view('pages.archive');
-});
+Route::get('/archive/{year}/{month}', [ArchiveController::class, 'getTransactions']);
 
 Route::get('/login', function () {
     return view('pages.login');

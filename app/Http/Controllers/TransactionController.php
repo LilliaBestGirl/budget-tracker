@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Transaction;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class TransactionController extends Controller
@@ -12,16 +13,30 @@ class TransactionController extends Controller
      */
     public function index()
     {
-        // $user = Auth::user();
+        $user = User::find(1);
         // $transactions = $user->transactions()
         //                      ->latest()
         //                      ->paginate(5);
 
-        $transactions = Transaction::whereMonth('created_at', now()->month)
-            ->latest()
-            ->paginate(5);
+        $transactions = $user->transactions()
+                             ->whereMonth('created_at', now()->month)
+                             ->latest()
+                             ->paginate(5);
 
-        return view('pages.dashboard', ['transactions' => $transactions]);
+        $expenseTotal = $transactions->where('transaction_type', 'Expense')->sum('amount');
+        $incomeTotal = $transactions->where('transaction_type', 'Income')->sum('amount');
+        $netFlow = $incomeTotal - $expenseTotal;
+
+        $previousMonth = now()->subMonth();
+
+        return view('pages.dashboard', [
+            'transactions' => $transactions,
+            'expenseTotal' => $expenseTotal,
+            'incomeTotal' => $incomeTotal,
+            'netFlow' => $netFlow,
+            'previousMonth' => $previousMonth->month,
+            'previousYear' => $previousMonth->year
+        ]);
     }
 
     /**
