@@ -9,7 +9,7 @@
     x-model="{{ $model }}"
     class="{{ $class }}"
     name="{{ $model }}"
-    required
+    {{ $attributes }}
 >
     {{ $slot }}
 </select>

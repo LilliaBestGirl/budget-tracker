@@ -170,5 +170,78 @@ test('Tests getExpenseTotals method to return the correct totals for each catego
 });
 
 test('Test for entering a new transaction for a user', function () {
-    // * Future test, complete once displays are completed
+    $user = User::factory()->create();
+
+    $entry = [
+        'name' => 'Test Transaction 1',
+        'amount' => 100,
+        'transaction_type' => 'Expense',
+        'category' => 'Groceries',
+        'note' => 'Test note 1',
+    ];
+
+    $response = $this->actingAs($user)->post('/transaction', $entry);
+
+    $response->assertSessionHasNoErrors();
+    
+    $this->assertDatabaseHas('transactions', [
+        'name' => 'Test Transaction 1',
+    ]);
+});
+
+test('Test for entering a transaction without a note', function () {
+    $user = User::factory()->create();
+
+    $entry = [
+        'name' => 'Test Transaction 2',
+        'amount' => 100,
+        'transaction_type' => 'Expense',
+        'category' => 'Groceries',
+        'note' => null,
+    ];
+
+    $response = $this->actingAs($user)->post('/transaction', $entry);
+
+    $response->assertSessionHasNoErrors(['note']);
+
+    $this->assertDatabaseHas('transactions', [
+        'name' => 'Test Transaction 2',
+    ]);
+});
+
+test('Test for entering an income transaction, with the category field being allowed to be null', function () {
+    $user = User::factory()->create();
+
+    $entry = [
+        'name' => 'Test Transaction 3',
+        'amount' => 100,
+        'transaction_type' => 'Income',
+        'category' => null,
+        'note' => 'Test note 1',
+    ];
+
+    $response = $this->actingAs($user)->post('/transaction', $entry);
+
+    $response->assertSessionHasNoErrors();
+
+    $this->assertDatabaseHas('transactions', [
+        'name' => 'Test Transaction 3',
+        'category' => null
+    ]);
+});
+
+test('Test for entering an expense transaction without a category', function () {
+    $user = User::factory()->create();
+
+    $entryWithoutCategory = [
+        'name' => 'Test Transaction 5',
+        'amount' => 50,
+        'transaction_type' => 'Expense',
+        'category' => null,
+        'note' => 'Test note 3',
+    ];
+
+    $responseWithoutCategory = $this->actingAs($user)->post('/transaction', $entryWithoutCategory); 
+
+    $responseWithoutCategory->assertSessionHasErrors();
 });

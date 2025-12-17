@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [TransactionController::class, 'index']);
 
+Route::post('/transaction', [TransactionController::class, 'store']);
+
 Route::get('/archive/{year}/{month}', [ArchiveController::class, 'getTransactions']);
 
 Route::get('/login', function () {

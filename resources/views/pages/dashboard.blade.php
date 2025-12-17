@@ -13,10 +13,10 @@
             class="grid h-full grid-cols-1 gap-4 bg-blue-400 p-4 transition-colors duration-300 md:grid-cols-2 xl:grid-cols-3 dark:bg-black"
         >
             <x-panel class="order-1 md:col-span-2">
-                <x-panel-label>Enter an expense</x-panel-label>
+                <x-panel-label>Enter a transaction</x-panel-label>
                 <x-forms.form-base
-                    :action="'/entry'"
-                    method="'POST'"
+                    :action="'/transaction'"
+                    method="POST"
                     :class="'flex flex-col flex-wrap justify-between'"
                 >
                     <div class="flex flex-col md:flex-row md:gap-8">
@@ -32,6 +32,7 @@
                                 :name="'amount'"
                                 :label="'Amount'"
                                 :placeholder="'1000'"
+                                step="0.01"
                             />
                         </div>
 
@@ -63,14 +64,15 @@
                             </x-forms.radio-button>
 
                             <div
-                                x-bind:class="type === 'Expense' ? 'opacity-100 visible' : 'opacity-0 invisible'"
+                                x-bind:class="type === 'Expense' ? 'opacity-100' : 'opacity-0'"
                                 class="relative flex min-h-[48px] flex-col justify-center transition-opacity duration-300"
                             >
                                 <x-forms.select-field
                                     :id="'category'"
                                     :model="'category'"
                                     :class="'dark:bg-gray mt-4 block rounded-xl border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:text-white dark:placeholder-gray-400 dark:focus:border-blue-500 dark:focus:ring-blue-500'"
-                                    required
+                                    x-bind:required="type === 'Expense'"
+                                    x-bind:disabled="type === 'Income'"
                                 >
                                     <option value="" selected disabled>
                                         Choose a category

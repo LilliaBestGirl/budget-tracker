@@ -18,13 +18,19 @@ class TransactionController extends Controller
         //                      ->latest()
         //                      ->paginate(5);
 
+        $userTransactions = $user->transactions()
+                                 ->whereMonth('created_at', now()->month)
+                                 ->whereYear('created_at', now()->year)
+                                 ->get();
+
         $transactions = $user->transactions()
                              ->whereMonth('created_at', now()->month)
+                             ->whereYear('created_at', now()->year)
                              ->latest()
                              ->paginate(5);
 
-        $expenseTotal = $transactions->where('transaction_type', 'Expense')->sum('amount');
-        $incomeTotal = $transactions->where('transaction_type', 'Income')->sum('amount');
+        $expenseTotal = $userTransactions->where('transaction_type', 'Expense')->sum('amount');
+        $incomeTotal = $userTransactions->where('transaction_type', 'Income')->sum('amount');
         $netFlow = $incomeTotal - $expenseTotal;
 
         $previousMonth = now()->subMonth();
@@ -52,7 +58,19 @@ class TransactionController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $user = User::find(1);
+
+        $validated = $request->validate([
+            'name' => 'required|max:50',
+            'amount' => 'required|numeric|min:0.1',
+            'transaction_type' => 'required|in:Expense,Income',
+            'category' => 'required_if:transaction_type,Expense|nullable|max:25',
+            'note' => 'nullable|max:150',
+        ]);
+
+        $user->transactions()->create($validated);
+
+        return redirect('/')->with('success', 'Transaction created successfully.');  
     }
 
     /**
