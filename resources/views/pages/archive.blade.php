@@ -44,7 +44,7 @@
             <x-forms.form-base
                 :action="''"
                 :method="'GET'"
-                :class="flex items-center gap-2"
+                :class="'flex items-center gap-2'"
                 @submit.prevent="handleFormSubmit"
             >
                 <select

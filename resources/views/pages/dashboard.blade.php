@@ -249,7 +249,7 @@
                     @endforeach
                 </div>
 
-                <div class="mt-auto">
+                <div class="mt-4 xl:mt-auto">
                     {{ $transactions->links() }}
                 </div>
             </x-panel>

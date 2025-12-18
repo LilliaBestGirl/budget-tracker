@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [TransactionController::class, 'index']);
 
 Route::post('/transaction', [TransactionController::class, 'store']);
+Route::get('/transaction/{transaction}/edit', [TransactionController::class, 'edit']);
+Route::put('/transaction/{transaction}', [TransactionController::class, 'update']);
+Route::delete('/transaction/{transaction}', [TransactionController::class, 'destroy']);
 
 Route::get('/archive/{year}/{month}', [ArchiveController::class, 'getTransactions']);
 

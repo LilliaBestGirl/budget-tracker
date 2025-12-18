@@ -47,6 +47,7 @@
         }"
         x-bind:class="{ 'dark': darkMode }"
     >
+        <x-toast />
         <main class="w-full">
             {{ $slot }}
         </main>

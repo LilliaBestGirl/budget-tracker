@@ -75,15 +75,24 @@
 
     <!-- Buttons -->
     <div class="flex space-x-2 pt-2">
-        <button
+        <a
+            href="/transaction/{{ $id }}/edit"
             class="rounded border border-blue-500 px-3 py-1 text-sm text-blue-600 transition hover:bg-blue-500 hover:text-white"
         >
             Edit
-        </button>
-        <button
-            class="rounded border border-red-500 px-3 py-1 text-sm text-red-600 transition hover:bg-red-500 hover:text-white"
+        </a>
+        <x-forms.form-base
+            :action="'/transaction/' . $id"
+            :method="'POST'"
+            :class="''"
         >
-            Delete
-        </button>
+            @method("DELETE")
+            <input
+                type="submit"
+                value="Delete"
+                class="rounded border border-red-500 px-3 py-1 text-sm text-red-600 transition hover:bg-red-500 hover:text-white"
+                onclick="return confirm('Are you sure you want to delete this transaction?')"
+            />
+        </x-forms.form-base>
     </div>
 </div>

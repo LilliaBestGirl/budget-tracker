@@ -86,7 +86,7 @@ class TransactionController extends Controller
      */
     public function edit(Transaction $transaction)
     {
-        //
+        return view('pages.edit-form', compact('transaction'));
     }
 
     /**
@@ -94,7 +94,23 @@ class TransactionController extends Controller
      */
     public function update(Request $request, Transaction $transaction)
     {
-        //
+        $user = User::find(1);
+
+        $validated = $request->validate([
+            'name' => 'required|max:50',
+            'amount' => 'required|numeric|min:0.1',
+            'transaction_type' => 'required|in:Expense,Income',
+            'category' => 'required_if:transaction_type,Expense|nullable|max:25',
+            'note' => 'nullable|max:150',
+        ]);
+
+        if ($validated['transaction_type'] == 'Income') {
+            $validated['category'] = null;
+        }
+
+        $transaction->update($validated);
+
+        return redirect('/')->with('success', 'Transaction updated successfully.');
     }
 
     /**
@@ -102,6 +118,8 @@ class TransactionController extends Controller
      */
     public function destroy(Transaction $transaction)
     {
-        //
+        $transaction->delete();
+        
+        return redirect('/')->with('success', 'Transaction deleted successfully.'); 
     }
 }
