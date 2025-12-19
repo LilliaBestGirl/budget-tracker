@@ -37,11 +37,15 @@ This project is dockerized, if you do not have it on your device, please install
 
 Once Docker is installed, simply go to the root folder of the project in your terminal and enter this command to launch Docker:
 
-`vendor/bin/sail up -d`
+```
+vendor/bin/sail up -d
+```
 
 Optional: run this command to generate mock data:
 
-`./vendor/bin/sail artisan migrate --seed`
+```
+./vendor/bin/sail artisan migrate --seed
+```
 
 ### Future Improvements
 
