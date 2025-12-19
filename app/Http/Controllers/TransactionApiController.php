@@ -20,7 +20,7 @@ class TransactionApiController extends Controller
 
     public function monthlyTransactions(Request $request)
     {
-        $user = 1; // change to Auth::user() once authentication is implemented
+        $user = auth()->user()->id;
         $currentYear = Carbon::now()->year;
         $currentMonth = Carbon::now()->month;
 
@@ -29,7 +29,7 @@ class TransactionApiController extends Controller
 
     public function monthlyExpenseBreakdown(Request $request)
     {
-        $user = 1; // change to Auth::user() once authentication is implemented
+        $user = auth()->user()->id; // change to Auth::user() once authentication is implemented
         $currentYear = Carbon::now()->year;
         $currentMonth = Carbon::now()->month;
 

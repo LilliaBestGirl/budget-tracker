@@ -3,20 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\Transaction;
-use App\Models\User;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
 class TransactionController extends Controller
 {
+    use AuthorizesRequests;
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $user = User::find(1);
-        // $transactions = $user->transactions()
-        //                      ->latest()
-        //                      ->paginate(5);
+        $user = auth()->user();
 
         $userTransactions = $user->transactions()
                                  ->whereMonth('created_at', now()->month)
@@ -24,24 +23,35 @@ class TransactionController extends Controller
                                  ->get();
 
         $transactions = $user->transactions()
+                             ->with('user.preferences.currency')
                              ->whereMonth('created_at', now()->month)
                              ->whereYear('created_at', now()->year)
                              ->latest()
                              ->paginate(5);
 
         $expenseTotal = $userTransactions->where('transaction_type', 'Expense')->sum('amount');
+        $userCurrencySymbol = $user->preferences->currency->symbol;
         $incomeTotal = $userTransactions->where('transaction_type', 'Income')->sum('amount');
         $netFlow = $incomeTotal - $expenseTotal;
 
         $previousMonth = now()->subMonth();
 
+        $username = $user->name;
+        $userSpendingLimit = $userCurrencySymbol . number_format($user->preferences->spending_limit, 2);
+        $userCurrency = "{$user->preferences->currency->name} - {$userCurrencySymbol}";
+
         return view('pages.dashboard', [
             'transactions' => $transactions,
-            'expenseTotal' => $expenseTotal,
-            'incomeTotal' => $incomeTotal,
-            'netFlow' => $netFlow,
+            'expenseTotal' => $userCurrencySymbol . number_format($expenseTotal, 2),
+            'incomeTotal' => $userCurrencySymbol . number_format($incomeTotal, 2),
+            'netFlow' => $userCurrencySymbol . number_format($netFlow, 2),
             'previousMonth' => $previousMonth->month,
-            'previousYear' => $previousMonth->year
+            'previousYear' => $previousMonth->year,
+
+            'username' => $username,
+            'userSpendingLimit' => $userSpendingLimit,
+            'userCurrency' => $userCurrency,
+            'userCurrencySymbol' => $userCurrencySymbol
         ]);
     }
 
@@ -58,8 +68,6 @@ class TransactionController extends Controller
      */
     public function store(Request $request)
     {
-        $user = User::find(1);
-
         $validated = $request->validate([
             'name' => 'required|max:50',
             'amount' => 'required|numeric|min:0.1',
@@ -68,7 +76,7 @@ class TransactionController extends Controller
             'note' => 'nullable|max:150',
         ]);
 
-        $user->transactions()->create($validated);
+        auth()->user()->transactions()->create($validated);
 
         return redirect('/')->with('success', 'Transaction created successfully.');  
     }
@@ -86,6 +94,7 @@ class TransactionController extends Controller
      */
     public function edit(Transaction $transaction)
     {
+        $this->authorize('view', $transaction);
         return view('pages.edit-form', compact('transaction'));
     }
 
@@ -94,8 +103,7 @@ class TransactionController extends Controller
      */
     public function update(Request $request, Transaction $transaction)
     {
-        $user = User::find(1);
-
+        $this->authorize('update', $transaction);
         $validated = $request->validate([
             'name' => 'required|max:50',
             'amount' => 'required|numeric|min:0.1',
@@ -108,7 +116,7 @@ class TransactionController extends Controller
             $validated['category'] = null;
         }
 
-        $transaction->update($validated);
+        auth()->user()->transactions()->where('id', $transaction->id)->update($validated);
 
         return redirect('/')->with('success', 'Transaction updated successfully.');
     }
@@ -118,7 +126,8 @@ class TransactionController extends Controller
      */
     public function destroy(Transaction $transaction)
     {
-        $transaction->delete();
+        $this->authorize('delete', $transaction);
+        auth()->user()->transactions()->where('id', $transaction->id)->delete();
         
         return redirect('/')->with('success', 'Transaction deleted successfully.'); 
     }

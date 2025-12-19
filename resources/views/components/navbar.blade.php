@@ -13,7 +13,8 @@
 
     <div class="flex gap-4">
         <x-dark-mode-button />
-        <form action="">
+        <form action="/logout" method="POST">
+            @csrf
             <input type="submit" value="Log Out" />
         </form>
     </div>

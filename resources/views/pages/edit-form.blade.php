@@ -18,7 +18,7 @@
         >
             <h1 class="mb-4 text-center text-2xl">Login</h1>
             <x-forms.form-base
-                :action="'/transaction/' . $transaction->id"
+                :action="route('transaction.update', $transaction->id)"
                 :method="'POST'"
                 :class="'flex flex-col gap-4'"
             >

@@ -17,7 +17,7 @@ class ArchiveApiController extends Controller
 
     public function getData(Request $request, $year, $month)
     {
-        $user = 1; // change to Auth::user() once authentication is implemented
+        $user = auth()->user()->id;
 
         $transactionCount = $this->getArchivedTransactionCount($year, $month, $user);
         $history = $this->getArchivedHistory($year, $month, $user);

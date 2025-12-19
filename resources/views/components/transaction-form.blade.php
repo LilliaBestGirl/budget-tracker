@@ -3,17 +3,17 @@
 <div class="flex flex-col md:flex-row md:gap-8">
     <div class="flex gap-2">
         <x-forms.input-field
-            :type="'text'"
-            :name="'name'"
-            :label="'Name'"
-            :placeholder="'Groceries'"
+            type="text"
+            name="name"
+            label="Name"
+            placeholder="Groceries"
             value="{{ old('name', $transaction?->name) }}"
         />
         <x-forms.input-field
-            :type="'number'"
-            :name="'amount'"
-            :label="'Amount'"
-            :placeholder="'1000'"
+            type="number"
+            name="amount"
+            label="Amount"
+            placeholder="1000"
             step="0.01"
             value="{{ old('amount', $transaction?->amount) }}"
         />
@@ -58,10 +58,11 @@
             class="relative flex min-h-[48px] flex-col justify-center transition-opacity duration-300"
         >
             <x-forms.select-field
-                :id="'category'"
-                :model="'category'"
-                :class="'dark:bg-gray mt-4 block rounded-xl border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:text-white dark:placeholder-gray-400 dark:focus:border-blue-500 dark:focus:ring-blue-500'"
+                id="category"
                 x-model="category"
+                name="category"
+                model="category"
+                class="dark:bg-gray mt-4 block rounded-xl border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:text-white dark:placeholder-gray-400 dark:focus:border-blue-500 dark:focus:ring-blue-500"
                 x-bind:required="type === 'Expense'"
                 x-bind:disabled="type === 'Income'"
             >

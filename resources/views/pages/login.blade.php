@@ -41,7 +41,7 @@
                 </button>
 
                 <a
-                    href="/register"
+                    href="{{ route("register") }}"
                     class="text-xs underline transition-colors duration-300 hover:text-blue-500 dark:text-white"
                 >
                     No account? Register here

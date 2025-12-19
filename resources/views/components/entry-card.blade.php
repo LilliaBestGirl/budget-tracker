@@ -33,7 +33,7 @@
                 "text-red-600 dark:text-red-400" => strtolower($type) === "expense",
             ])
         >
-            ${{ $amount }}
+            {{ $amount }}
         </p>
         <span class="text-sm text-gray-600 dark:text-gray-300">
             {{ $category ?? "N/A" }}
@@ -76,7 +76,7 @@
     <!-- Buttons -->
     <div class="flex space-x-2 pt-2">
         <a
-            href="/transaction/{{ $id }}/edit"
+            href="{{ route("transaction.edit", $id) }}"
             class="rounded border border-blue-500 px-3 py-1 text-sm text-blue-600 transition hover:bg-blue-500 hover:text-white"
         >
             Edit

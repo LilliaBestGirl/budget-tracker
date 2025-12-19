@@ -33,7 +33,7 @@
                 "text-red-600 dark:text-red-400" => strtolower($type) === "expense",
             ])
         >
-            ${{ $amount }}
+            {{ $amount }}
         </p>
         <span class="text-sm text-gray-600 dark:text-gray-300">
             {{ $category ?? "N/A" }}

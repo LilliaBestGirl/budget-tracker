@@ -15,37 +15,43 @@
         <div
             class="dark:bg-gray mx-auto w-full max-w-sm rounded-2xl bg-white p-6 shadow-lg dark:text-white"
         >
-            <h1 class="mb-4 text-center text-2xl">Onboarding</h1>
+            <h1 class="mb-4 text-center text-2xl">Edit your preferences</h1>
+
+            <p class="mb-2 text-xs text-gray-500 dark:text-gray-400">
+                NOTE: Changing the currency does not convert the current values
+                to the new currency
+            </p>
 
             <x-forms.form-base
                 :method="'POST'"
-                :action="'/onboarding'"
-                class="flex flex-col gap-4"
+                :action="'/preferences/' . $preference?->id"
+                class="mt-2 flex flex-col gap-4"
             >
-                <label for="currency" class="text-bold -mb-2 text-sm">
+                @method("PUT")
+                <label for="currency_id" class="text-bold -mb-2 text-sm">
                     Select your currency
                 </label>
                 <x-forms.select-field
-                    :id="'currency'"
-                    :model="'currency'"
-                    :class="'dark:bg-gray block rounded-xl border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:text-white dark:placeholder-gray-400 dark:focus:border-blue-500 dark:focus:ring-blue-500'"
+                    id="currency_id"
+                    name="currency_id"
+                    model="currency_id"
+                    class="dark:bg-gray block w-full rounded-xl border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:text-white dark:placeholder-gray-400 dark:focus:border-blue-500 dark:focus:ring-blue-500"
                     required
                 >
-                    <option value="" selected disabled>
-                        Choose a currency
-                    </option>
-                    <option value="PHP">Philippine Peso</option>
-                    <option value="USD">US Dollar</option>
-                    <option value="CAD">Canadian Dollar</option>
-                    <option value="EUR">Euro</option>
-                    <option value="JPY">Japanese Yen</option>
+                    @foreach ($currencies as $currency)
+                        <option value="{{ $currency->id }}">
+                            {{ $currency->name }} - {{ $currency->symbol }}
+                        </option>
+                    @endforeach
                 </x-forms.select-field>
 
                 <x-forms.input-field
-                    :type="'number'"
-                    :name="'limit'"
-                    :label="'Set your budget limit'"
-                    :placeholder="'Limit'"
+                    type="number"
+                    name="spending_limit"
+                    label="Set your spending limit"
+                    placeholder="Limit"
+                    step="0.01"
+                    value="{{ old('spending_limit', $preference?->spending_limit) }}"
                 />
 
                 <button class="w-full rounded bg-blue-600 py-2 text-white">

@@ -41,10 +41,10 @@
         </h1>
 
         <div class="mx-auto mb-4 flex items-center justify-center gap-3">
-            <x-forms.form-base
-                :action="''"
-                :method="'GET'"
-                :class="'flex items-center gap-2'"
+            <form
+                action=""
+                method="GET"
+                class="'flex gap-2' items-center"
                 @submit.prevent="handleFormSubmit"
             >
                 <select
@@ -76,7 +76,7 @@
                 <button class="rounded bg-green-500 px-2 py-1 text-white">
                     Go
                 </button>
-            </x-forms.form-base>
+            </form>
         </div>
 
         <div class="mt-12" x-show="isLoading">
@@ -152,7 +152,7 @@
                     @foreach ($transactions as $transaction)
                         <x-entry-card-archive
                             :name="$transaction->name"
-                            :amount="$transaction->amount"
+                            :amount="$transaction->display_amount"
                             :type="$transaction->transaction_type"
                             :category="$transaction->category"
                             :date="$transaction->created_at->toDateString()"

@@ -18,7 +18,7 @@ class ArchiveController extends Controller
 
     public function getTransactions($year, $month)
     {
-        $user = User::find(1);
+        $user = auth()->user();
 
         $date = ($year && $month) 
         ? now()->setYear((int)$year)->setMonth((int)$month)

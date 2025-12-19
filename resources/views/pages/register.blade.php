@@ -44,7 +44,7 @@
                 />
                 <x-forms.input-field
                     type="password"
-                    name="confirm-password"
+                    name="password_confirmation"
                     label="Confirm Password"
                     placeholder="Confirm password"
                 />
@@ -54,8 +54,8 @@
                 </button>
 
                 <a
-                    href="/login"
-                    class="text-center text-xs underline transition-colors duration-300 hover:text-blue-500 dark:text-white"
+                    href="{{ route("login") }}"
+                    class="text-xs underline transition-colors duration-300 hover:text-blue-500 dark:text-white"
                 >
                     Already have an account? Log in here
                 </a>
